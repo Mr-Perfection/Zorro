@@ -1,3 +1,4 @@
 [submodule "TradingAgents"]
 	path = TradingAgents
-	url = https://github.com/TauricResearch/TradingAgents.git
+	url = git@github.com:Mr-Perfection/TradingAgents-private.git
+	branch = main

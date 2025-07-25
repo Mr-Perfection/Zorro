@@ -1,1 +1,3 @@
 .env
+TradingAgents/
+__pycache__/
