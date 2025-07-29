@@ -2,7 +2,18 @@
   "permissions": {
     "allow": [
       "Bash(ls:*)",
-      "Bash(git checkout:*)"
+      "Bash(git checkout:*)",
+      "Bash(find:*)",
+      "Bash(source:*)",
+      "Bash(python:*)",
+      "Bash(git fetch:*)",
+      "Bash(git submodule:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(say:*)",
+      "Bash(afplay:*)",
+      "Bash(gh issue create:*)",
+      "Bash(pip uninstall:*)",
+      "Bash(pip install:*)"
     ],
     "deny": []
   }

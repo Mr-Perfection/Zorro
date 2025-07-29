@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Setup script for showmethemoney trading project.
-This script initializes the TradingAgents submodule and sets up the environment.
+UV-optimized setup script for showmethemoney trading project.
+This script sets up the project using UV package manager for better dependency management.
 """
 
 import os
@@ -44,10 +44,14 @@ def check_api_keys():
     
     return configured_keys, missing_keys
 
-def run_command(cmd, cwd=None):
+def run_command(cmd, cwd=None, env_vars=None):
     """Run a shell command and return the result."""
     try:
-        result = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True)
+        env = os.environ.copy()
+        if env_vars:
+            env.update(env_vars)
+            
+        result = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, env=env)
         if result.returncode != 0:
             print(f"Error running command: {cmd}")
             print(f"Error output: {result.stderr}")
@@ -64,7 +68,7 @@ def main():
     env_file = project_root / ".env"
     env_example_file = project_root / ".env.example"
     
-    print("🚀 Initializing showmethemoney trading project...")
+    print("🚀 Initializing showmethemoney trading project with UV...")
     
     # Load environment variables from .env file
     print("🔧 Loading environment configuration...")
@@ -94,21 +98,59 @@ def main():
         return False
     print(f"✅ Python {python_version.major}.{python_version.minor}.{python_version.micro} is compatible")
     
-    # Install TradingAgents package in editable mode (includes its dependencies)
+    # Check if UV is available
+    print("📦 Checking UV package manager...")
+    uv_available = run_command("uv --version", cwd=project_root)
+    
+    if not uv_available:
+        print("❌ UV package manager not found. Please install UV first:")
+        print("   curl -LsSf https://astral.sh/uv/install.sh | sh")
+        return False
+    
+    print("✅ UV package manager detected")
+    
+    # Create virtual environment with UV if it doesn't exist
+    venv_path = project_root / ".venv"
+    if not venv_path.exists():
+        print("📦 Creating UV virtual environment...")
+        if not run_command("uv venv", cwd=project_root):
+            print("❌ Failed to create UV virtual environment")
+            return False
+        print("✅ UV virtual environment created")
+    else:
+        print("✅ UV virtual environment already exists")
+    
+    # Install TradingAgents dependencies directly using UV
+    print("📦 Installing TradingAgents dependencies...")
+    trading_agents_requirements = trading_agents_path / "requirements.txt"
+    if trading_agents_requirements.exists():
+        if not run_command(f"uv pip install -r {trading_agents_requirements}", cwd=project_root):
+            print("❌ Failed to install TradingAgents requirements with UV")
+            return False
+        print("✅ TradingAgents dependencies installed with UV")
+    
+    # Install TradingAgents package in editable mode
     print("📦 Installing TradingAgents package...")
-    if not run_command(f"pip install -e {trading_agents_path}", cwd=project_root):
+    if not run_command(f"uv pip install -e {trading_agents_path}", cwd=project_root):
         print("❌ Failed to install TradingAgents package")
         return False
     print("✅ TradingAgents package installed")
     
-    # Install project-specific development dependencies
-    print("📦 Installing development dependencies...")
+    # Install project dependencies
+    print("📦 Installing project dependencies...")
     project_requirements_file = project_root / "requirements.txt"
     if project_requirements_file.exists():
-        if not run_command(f"pip install -r {project_requirements_file}", cwd=project_root):
-            print("❌ Failed to install development requirements")
+        if not run_command(f"uv pip install -r {project_requirements_file}", cwd=project_root):
+            print("❌ Failed to install project requirements with UV")
             return False
-        print("✅ Development dependencies installed")
+        print("✅ Project dependencies installed with UV")
+    
+    # Update UV lock file to include all dependencies
+    print("📦 Updating UV requirements snapshot...")
+    if not run_command("uv pip freeze > uv-requirements.txt", cwd=project_root):
+        print("⚠️  Could not create uv-requirements.txt")
+    else:
+        print("✅ UV requirements snapshot created")
     
     # Check API key configuration
     print("\n🔑 Checking API key configuration...")
@@ -130,18 +172,21 @@ def main():
             else:
                 print(f"      {key}=your_api_key")
     
-    print("\n🎉 Setup complete!")
+    print("\n🎉 UV setup complete!")
     
     if not missing_keys:
         print("\n🚀 Ready to run! Try one of these commands:")
-        print("   python -m TradingAgents.cli.main     # Interactive CLI")
-        print("   python run_trading.py               # Simple interface")
-        print("   python TradingAgents/main.py        # Direct usage")
+        print("   uv run python -m TradingAgents.cli.main   # Interactive CLI")
+        print("   uv run python run_trading.py             # Simple interface")
+        print("   uv run python run_backtrading.py         # Backtrading")
+        print("   uv run python TradingAgents/main.py      # Direct usage")
+        print("\n   Or activate the UV environment first:")
+        print("   source .venv/bin/activate  # then use regular python commands")
     else:
         print(f"\n📋 Next steps:")
         print(f"   1. Configure your API keys in {env_file}")
         print("   2. Run the trading system with:")
-        print("      python -m TradingAgents.cli.main")
+        print("      uv run python -m TradingAgents.cli.main")
     
     return True
 
