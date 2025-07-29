@@ -8,10 +8,8 @@ import os
 import sys
 from pathlib import Path
 
-# Add TradingAgents to Python path
+# Set project root
 project_root = Path(__file__).parent.absolute()
-trading_agents_path = project_root / "TradingAgents"
-sys.path.insert(0, str(trading_agents_path))
 
 def load_env_file():
     """Load environment variables from .env file."""
