@@ -106,7 +106,7 @@ class BacktradingEngine:
         # Initialize TradingAgents with default config
         ta_config = DEFAULT_CONFIG.copy()
         self.trading_agents = TradingAgentsGraph(
-            debug=False,  # Set to True for verbose output
+            debug=True,  # Set to True for verbose output
             config=ta_config
         )
         
