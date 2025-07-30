@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 UV-optimized setup script for showmethemoney trading project.
-This script sets up the project using UV package manager for better dependency management.
+This script sets up the project using UV's native project management.
 """
 
 import os
@@ -109,48 +109,19 @@ def main():
     
     print("✅ UV package manager detected")
     
-    # Create virtual environment with UV if it doesn't exist
-    venv_path = project_root / ".venv"
-    if not venv_path.exists():
-        print("📦 Creating UV virtual environment...")
-        if not run_command("uv venv", cwd=project_root):
-            print("❌ Failed to create UV virtual environment")
-            return False
-        print("✅ UV virtual environment created")
-    else:
-        print("✅ UV virtual environment already exists")
-    
-    # Install TradingAgents dependencies directly using UV
-    print("📦 Installing TradingAgents dependencies...")
-    trading_agents_requirements = trading_agents_path / "requirements.txt"
-    if trading_agents_requirements.exists():
-        if not run_command(f"uv pip install -r {trading_agents_requirements}", cwd=project_root):
-            print("❌ Failed to install TradingAgents requirements with UV")
-            return False
-        print("✅ TradingAgents dependencies installed with UV")
-    
     # Install TradingAgents package in editable mode
     print("📦 Installing TradingAgents package...")
-    if not run_command(f"uv pip install -e {trading_agents_path}", cwd=project_root):
+    if not run_command(f"uv add --editable {trading_agents_path}", cwd=project_root):
         print("❌ Failed to install TradingAgents package")
         return False
     print("✅ TradingAgents package installed")
     
-    # Install project dependencies
-    print("📦 Installing project dependencies...")
-    project_requirements_file = project_root / "requirements.txt"
-    if project_requirements_file.exists():
-        if not run_command(f"uv pip install -r {project_requirements_file}", cwd=project_root):
-            print("❌ Failed to install project requirements with UV")
-            return False
-        print("✅ Project dependencies installed with UV")
-    
-    # Update UV lock file to include all dependencies
-    print("📦 Updating UV requirements snapshot...")
-    if not run_command("uv pip freeze > uv-requirements.txt", cwd=project_root):
-        print("⚠️  Could not create uv-requirements.txt")
-    else:
-        print("✅ UV requirements snapshot created")
+    # Sync all dependencies including dev dependencies using UV's native project management
+    print("📦 Syncing project dependencies with UV...")
+    if not run_command("uv sync --extra dev", cwd=project_root):
+        print("❌ Failed to sync dependencies with UV")
+        return False
+    print("✅ All dependencies synced with UV")
     
     # Check API key configuration
     print("\n🔑 Checking API key configuration...")
@@ -180,8 +151,10 @@ def main():
         print("   uv run python run_trading.py             # Simple interface")
         print("   uv run python run_backtrading.py         # Backtrading")
         print("   uv run python TradingAgents/main.py      # Direct usage")
-        print("\n   Or activate the UV environment first:")
-        print("   source .venv/bin/activate  # then use regular python commands")
+        print("\n📦 Dependency management:")
+        print("   uv add <package>          # Add new dependency")
+        print("   uv sync                   # Sync dependencies")
+        print("   uv sync --extra dev       # Include dev dependencies")
     else:
         print(f"\n📋 Next steps:")
         print(f"   1. Configure your API keys in {env_file}")
