@@ -1,0 +1,34 @@
+[project]
+name = "showmethemoney"
+version = "0.1.0"
+description = "Advanced trading system with backtesting capabilities"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Core trading dependencies
+    "matplotlib>=3.10.3",
+    "numpy>=2.3.2",
+    "pandas>=2.3.1",
+    "pyyaml>=6.0.2",
+    "seaborn>=0.13.2",
+    "superclaude>=3.0.0.2",
+    "tradingagents",
+    "yfinance>=0.2.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    # Development and testing dependencies
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.910",
+]
+
+[tool.uv.workspace]
+members = [
+    "TradingAgents",
+]
+
+[tool.uv.sources]
+tradingagents = { workspace = true }

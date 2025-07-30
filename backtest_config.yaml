@@ -1,0 +1,81 @@
+# Backtrading Configuration
+# Configuration file for backtesting LLM trading decisions
+
+# Portfolio Settings
+portfolio:
+  starting_capital: 10000.0  # Starting capital in USD
+  position_size_pct: 0.10     # Percentage of portfolio per position (10%)
+  max_positions: 10           # Maximum number of concurrent positions
+  cash_reserve: 0.05          # Minimum cash reserve (5% of portfolio)
+
+# Trading Settings
+trading:
+  frequency: "daily"          # Trading frequency: daily, weekly, custom
+  custom_dates: []            # List of custom dates if frequency is "custom"
+  
+  # Risk Management
+  risk_management:
+    use_agent_decisions: true # Use agent-defined risk management
+    stop_loss_pct: null       # Override stop loss (null = agent decides)
+    take_profit_pct: null     # Override take profit (null = agent decides)
+
+# Fee Structure (Interactive Brokers)
+fees:
+  stock_commission_per_share: 0.005  # $0.005 per share
+  minimum_commission: 1.00           # $1.00 minimum per order
+  sec_fee_rate: 0.0000278           # SEC fee rate (per dollar value)
+  
+# Data Settings
+data:
+  use_cached: true            # Use cached data when available
+  refresh_data: false         # Force refresh data (can be overridden by --refresh flag)
+  data_source: "yfinance"     # Primary data source
+  
+# Time Range (will be overridden by command line args or config)
+time_range:
+  start_date: "2024-01-01"    # Start date for backtesting (YYYY-MM-DD)
+  end_date: "2024-03-29"      # End date for backtesting (YYYY-MM-DD)
+  
+# Ticker Settings
+tickers:
+  - "NVDA"                    # Default tickers to test (can be overridden)
+  
+# LLM Cost Tracking
+llm_costs:
+  track_actual_usage: true    # Track actual API usage when possible
+  cost_estimation:
+    # Fallback cost estimation (USD per 1K tokens)
+    gpt_4_turbo_input: 0.01
+    gpt_4_turbo_output: 0.03
+    gpt_4o_mini_input: 0.00015
+    gpt_4o_mini_output: 0.0006
+    claude_3_5_sonnet_input: 0.003
+    claude_3_5_sonnet_output: 0.015
+
+# Reporting Settings
+reporting:
+  save_charts: true           # Generate and save chart visualizations
+  chart_format: "png"         # Chart format: png, jpg, svg
+  save_individual_reports: true # Save individual agent reports as markdown
+  
+  # Metrics to calculate and report
+  metrics:
+    - "total_return"
+    - "annualized_return"
+    - "sharpe_ratio"
+    - "max_drawdown" 
+    - "win_rate"
+    - "number_of_trades"
+    - "total_llm_cost"
+    
+# Output Settings
+output:
+  results_dir: "results"      # Base directory for results
+  create_subdirs: true        # Create {ticker}/{date} subdirectories
+  overwrite_existing: false   # Whether to overwrite existing results
+
+# Logging
+logging:
+  level: "INFO"               # Logging level: DEBUG, INFO, WARNING, ERROR
+  log_to_file: true          # Save logs to file
+  log_filename: "backtrading.log"
