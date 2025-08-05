@@ -1,0 +1,67 @@
+2025-08-04 11:21:18,980 - papertrading.engine - INFO - PaperTradingEngine initialized
+2025-08-04 11:21:18,980 - papertrading.alpaca_client - INFO - Initialized Alpaca paper trading client
+2025-08-04 11:21:19,345 - papertrading.alpaca_client - INFO - Connected to Alpaca account: PA3QBQNAH1CP
+2025-08-04 11:21:19,345 - papertrading.alpaca_client - INFO - Account is active and ready for trading
+2025-08-04 11:21:20,224 - papertrading.engine - INFO - All components initialized successfully
+2025-08-04 11:21:20,399 - papertrading.engine - ERROR - Error getting portfolio summary: 'TradeAccount' object has no attribute 'day_trade_count'
+2025-08-04 11:21:21,094 - papertrading.engine - INFO - Running agent analysis for NVDA on 2025-08-04
+2025-08-04 11:21:28,290 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:21:35,045 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:22:00,054 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:22:03,000 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:22:16,366 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-04 11:22:33,005 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:22:34,810 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:22:43,823 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-04 11:25:22,625 - papertrading.engine - INFO - PaperTradingEngine initialized
+2025-08-04 11:25:22,625 - papertrading.alpaca_client - INFO - Initialized Alpaca paper trading client
+2025-08-04 11:25:22,955 - papertrading.alpaca_client - INFO - Connected to Alpaca account: PA3QBQNAH1CP
+2025-08-04 11:25:22,955 - papertrading.alpaca_client - INFO - Account is active and ready for trading
+2025-08-04 11:25:23,210 - papertrading.engine - INFO - All components initialized successfully
+2025-08-04 11:25:23,390 - papertrading.engine - ERROR - Error getting portfolio summary: 'TradeAccount' object has no attribute 'day_trade_count'
+2025-08-04 11:25:23,868 - papertrading.engine - INFO - Running agent analysis for NVDA on 2025-08-04
+2025-08-04 11:25:26,662 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:25:43,601 - papertrading.engine - INFO - PaperTradingEngine initialized
+2025-08-04 11:25:43,601 - papertrading.alpaca_client - INFO - Initialized Alpaca paper trading client
+2025-08-04 11:25:43,881 - papertrading.alpaca_client - INFO - Connected to Alpaca account: PA3QBQNAH1CP
+2025-08-04 11:25:43,881 - papertrading.alpaca_client - INFO - Account is active and ready for trading
+2025-08-04 11:25:44,124 - papertrading.engine - INFO - All components initialized successfully
+2025-08-04 11:25:44,306 - papertrading.engine - ERROR - Error getting portfolio summary: 'TradeAccount' object has no attribute 'day_trade_count'
+2025-08-04 11:25:44,650 - papertrading.engine - INFO - Running agent analysis for NVDA on 2025-08-04
+2025-08-04 11:25:46,850 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:25:55,176 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:26:19,720 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:26:21,121 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:26:27,611 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-04 11:26:44,433 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:26:47,062 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:27:15,427 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-04 11:29:22,081 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:29:23,328 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:29:29,071 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-04 11:29:42,264 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:29:42,808 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-08-04 11:30:01,422 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:30:04,946 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-08-04 11:30:23,538 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:30:24,294 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-08-04 11:30:39,510 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:30:40,126 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-08-04 11:30:45,554 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:31:00,612 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:31:16,908 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:31:28,697 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:31:29,008 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-08-04 11:31:44,229 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:31:44,696 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 11:31:44,698 - papertrading.engine - INFO - Completed agent analysis for NVDA on 2025-08-04
+2025-08-04 11:31:45,082 - papertrading.alpaca_client - INFO - Submitted market order: OrderSide.BUY 55 NVDA
+2025-08-04 11:31:45,082 - papertrading.engine - INFO - Trade execution completed for NVDA: ✅ BUY 55 shares of NVDA @ $179.49 (Order ID: 9da35797-fad7-4cc9-aef9-1986726fe3b0)
+2025-08-04 11:31:46,277 - papertrading.engine - ERROR - Error getting portfolio summary: 'TradeAccount' object has no attribute 'day_trade_count'
+2025-08-04 11:31:46,278 - papertrading.engine - ERROR - Error getting session summary: Failed to get portfolio summary: 'TradeAccount' object has no attribute 'day_trade_count'
+2025-08-04 11:31:46,278 - __main__ - ERROR - Error getting final summary: 'successful_orders'
+2025-08-04 12:23:09,845 - papertrading.engine - INFO - PaperTradingEngine initialized
+2025-08-04 12:23:09,846 - papertrading.alpaca_client - INFO - Initialized Alpaca paper trading client
+2025-08-04 12:23:10,232 - papertrading.alpaca_client - INFO - Connected to Alpaca account: PA3QBQNAH1CP
+2025-08-04 12:23:10,233 - papertrading.alpaca_client - INFO - Account is active and ready for trading
+2025-08-04 12:23:10,517 - papertrading.engine - INFO - All components initialized successfully

@@ -1,7 +1,2 @@
-.env
-TradingAgents/
-__pycache__/
-.venv/
-results/
-eval_results/
 .claude/claude_prompts/features
+**/*.logs
