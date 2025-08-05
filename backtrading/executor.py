@@ -8,6 +8,7 @@ from typing import Dict, Any, Optional, Tuple
 from datetime import datetime
 from dataclasses import dataclass
 
+from constants import TradingAction
 from .portfolio import PortfolioManager
 
 logger = logging.getLogger(__name__)
@@ -16,7 +17,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class TradingDecision:
     """Represents a parsed trading decision from LLM agents."""
-    action: str  # 'BUY', 'SELL', or 'HOLD'
+    action: TradingAction
     ticker: str
     confidence: float = 0.0
     reasoning: str = ""
@@ -72,7 +73,7 @@ class TradingExecutor:
         Returns:
             Parsed trading decision
         """
-        decision = TradingDecision(action='HOLD', ticker=ticker, reasoning=decision_text)
+        decision = TradingDecision(action=TradingAction.HOLD, ticker=ticker, reasoning=decision_text)
         
         try:
             # Extract action (BUY/SELL/HOLD)
@@ -80,7 +81,13 @@ class TradingExecutor:
             for pattern in self.decision_patterns['action']:
                 match = re.search(pattern, decision_text, re.IGNORECASE)
                 if match:
-                    decision.action = match.group(1).upper()
+                    action_str = match.group(1).upper()
+                    if action_str == 'BUY':
+                        decision.action = TradingAction.BUY
+                    elif action_str == 'SELL':
+                        decision.action = TradingAction.SELL
+                    else:
+                        decision.action = TradingAction.HOLD
                     action_found = True
                     break
             
@@ -88,11 +95,11 @@ class TradingExecutor:
                 # Fallback: look for common action words
                 decision_text_upper = decision_text.upper()
                 if 'BUY' in decision_text_upper and 'BUY' not in ['BUYBACK', 'BUYING']:
-                    decision.action = 'BUY'
+                    decision.action = TradingAction.BUY
                 elif 'SELL' in decision_text_upper:
-                    decision.action = 'SELL'
+                    decision.action = TradingAction.SELL
                 else:
-                    decision.action = 'HOLD'
+                    decision.action = TradingAction.HOLD
             
             # Extract confidence if available
             for pattern in self.decision_patterns['confidence']:
@@ -132,20 +139,20 @@ class TradingExecutor:
         Returns:
             Number of shares to trade
         """
-        if decision.action == 'HOLD':
+        if decision.action == TradingAction.HOLD:
             return 0
         
         # Use specified position size or default
         position_size_pct = decision.position_size_pct or self.default_position_size
         
-        if decision.action == 'BUY':
+        if decision.action == TradingAction.BUY:
             # Calculate max shares we can buy with the allocated percentage
             max_shares = self.portfolio.calculate_max_shares(
                 decision.ticker, current_price, position_size_pct
             )
             return max_shares
             
-        elif decision.action == 'SELL':
+        elif decision.action == TradingAction.SELL:
             # Sell entire position by default (could be modified based on decision text)
             if decision.ticker in self.portfolio.positions:
                 return self.portfolio.positions[decision.ticker].quantity
@@ -178,26 +185,26 @@ class TradingExecutor:
             # Parse the decision
             decision = self.parse_llm_decision(decision_text, ticker)
             
-            if decision.action == 'HOLD':
+            if decision.action == TradingAction.HOLD:
                 return True, f"HOLD decision for {ticker} - no action taken"
             
             # Calculate position size
             quantity = self.calculate_position_size(decision, current_price)
             
             if quantity <= 0:
-                return True, f"{decision.action} decision for {ticker} - no shares to trade"
+                return True, f"{decision.action.value} decision for {ticker} - no shares to trade"
             
             # Execute the trade
-            if decision.action == 'BUY':
+            if decision.action == TradingAction.BUY:
                 success = self.portfolio.execute_buy(ticker, quantity, current_price, timestamp)
                 action_msg = f"BUY {quantity} shares of {ticker} @ ${current_price:.2f}"
                 
-            elif decision.action == 'SELL':
+            elif decision.action == TradingAction.SELL:
                 success = self.portfolio.execute_sell(ticker, quantity, current_price, timestamp)
                 action_msg = f"SELL {quantity} shares of {ticker} @ ${current_price:.2f}"
             
             else:
-                return False, f"Unknown action: {decision.action}"
+                return False, f"Unknown action: {decision.action.value}"
             
             if success:
                 return True, f"✅ {action_msg}"
@@ -220,10 +227,10 @@ class TradingExecutor:
         Returns:
             Tuple of (is_valid, validation_message)
         """
-        if decision.action not in ['BUY', 'SELL', 'HOLD']:
-            return False, f"Invalid action: {decision.action}"
+        if decision.action not in [TradingAction.BUY, TradingAction.SELL, TradingAction.HOLD]:
+            return False, f"Invalid action: {decision.action.value}"
         
-        if decision.action == 'BUY':
+        if decision.action == TradingAction.BUY:
             # Check if we have enough cash
             quantity = self.calculate_position_size(decision, current_price)
             if quantity <= 0:
@@ -232,7 +239,7 @@ class TradingExecutor:
             if not self.portfolio.can_afford_purchase(decision.ticker, quantity, current_price):
                 return False, "Insufficient cash for purchase after fees"
         
-        elif decision.action == 'SELL':
+        elif decision.action == TradingAction.SELL:
             # Check if we have the position
             if decision.ticker not in self.portfolio.positions:
                 return False, f"No position held in {decision.ticker}"

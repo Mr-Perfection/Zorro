@@ -10,6 +10,8 @@ from datetime import datetime
 import json
 import pandas as pd
 
+from constants import DEFAULT_LLM_RATES
+
 logger = logging.getLogger(__name__)
 
 
@@ -48,16 +50,8 @@ class CostTracker:
         self.cost_config = cost_config
         self.usage_records: List[LLMUsage] = []
         
-        # Default cost rates (per 1K tokens) - updated based on 2024 pricing
-        self.default_rates = {
-            'gpt-4-turbo': {'input': 0.01, 'output': 0.03},
-            'gpt-4o': {'input': 0.005, 'output': 0.015},
-            'gpt-4o-mini': {'input': 0.00015, 'output': 0.0006},
-            'o4-mini': {'input': 0.00015, 'output': 0.0006},  # Alias for gpt-4o-mini
-            'claude-3-5-sonnet': {'input': 0.003, 'output': 0.015},
-            'claude-3-haiku': {'input': 0.00025, 'output': 0.00125},
-            'gemini-pro': {'input': 0.0005, 'output': 0.0015}
-        }
+        # Use shared default rates
+        self.default_rates = DEFAULT_LLM_RATES.copy()
         
         # Update with config values
         cost_estimation = cost_config.get('cost_estimation', {})

@@ -1,0 +1,31 @@
+# Paper Trading Configuration
+# Configuration for real-time paper trading with Alpaca integration
+
+papertrading:
+  alpaca:
+    # Alpaca API credentials (set via environment variables)
+    # ALPACA_API_KEY and ALPACA_SECRET_KEY should be set in your environment
+    paper: true  # Set to false for live trading
+    base_url: null  # Auto-determined based on paper flag if null
+    
+  trading:
+    max_position_size_pct: 0.10  # Maximum 10% of portfolio per position
+    default_order_type: "market"  # Default order type: market, limit
+    execution_schedule: "manual"  # Execution mode: manual, interval
+    interval_minutes: 60  # Minutes between automatic executions (if interval mode)
+    market_hours_only: true  # Only trade during market hours
+    max_orders_per_day: 100  # Maximum orders per day limit
+    
+  risk_management:
+    max_portfolio_value: null  # Maximum portfolio value (null = no limit)
+    min_cash_reserve: 1000.0  # Minimum cash to keep in account
+    max_position_value: null  # Maximum value per position (null = no limit)
+    allowed_order_types:  # Allowed order types
+      - "market"
+      - "limit"
+
+# Logging configuration
+logging:
+  level: "INFO"  # Logging level: DEBUG, INFO, WARNING, ERROR
+  log_to_file: true  # Save logs to file
+  log_filename: "papertrading.log"  # Log file name

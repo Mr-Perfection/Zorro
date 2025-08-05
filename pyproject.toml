@@ -5,6 +5,7 @@ description = "Advanced trading system with backtesting capabilities"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alpaca-py>=0.42.0",
     # Core trading dependencies
     "matplotlib>=3.10.3",
     "numpy>=2.3.2",
