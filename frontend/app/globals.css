@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Zorro Daily Dark Theme (Default) */
+    --background: 0 0% 0%; /* Pure black */
+    --foreground: 0 0% 100%; /* White */
+    --card: 0 0% 10%; /* Dark gray for cards */
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 122 100% 39%; /* Zorro Green */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 122 100% 39%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 12 100% 50%; /* Zorro Red */
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 5%;
+    --ring: 122 100% 39%;
+    --chart-1: 122 100% 39%; /* Green */
+    --chart-2: 12 100% 50%; /* Red */
+    --chart-3: 45 100% 36%; /* Yellow */
+    --chart-4: 195 100% 50%; /* Blue */
+    --chart-5: 0 0% 55%; /* Gray */
+    --radius: 0.5rem;
+  }
+  
+  /* Light mode override (if needed later) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 122 100% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 122 100% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 12 100% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 122 100% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-zorro-black text-white antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-zorro-black-400;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zorro-gray-700 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zorro-gray-600;
+  }
+}
+
+@layer components {
+  /* Typography Classes */
+  .heading-1 {
+    @apply text-4xl md:text-5xl font-bold text-white tracking-tight;
+  }
+  
+  .heading-2 {
+    @apply text-3xl md:text-4xl font-semibold text-white;
+  }
+  
+  .heading-3 {
+    @apply text-2xl md:text-3xl font-semibold text-white;
+  }
+  
+  .heading-4 {
+    @apply text-xl md:text-2xl font-medium text-white;
+  }
+  
+  .heading-5 {
+    @apply text-lg md:text-xl font-medium text-white;
+  }
+  
+  .body-large {
+    @apply text-lg text-zorro-gray-200 leading-relaxed;
+  }
+  
+  .body-regular {
+    @apply text-base text-zorro-gray-200 leading-normal;
+  }
+  
+  .body-small {
+    @apply text-sm text-zorro-gray-300 leading-normal;
+  }
+  
+  /* Financial Data Typography */
+  .price-display {
+    @apply text-stock-price font-bold text-white tabular-nums;
+  }
+  
+  .price-change-positive {
+    @apply text-stock-change text-zorro-green font-semibold tabular-nums;
+  }
+  
+  .price-change-negative {
+    @apply text-stock-change text-zorro-red font-semibold tabular-nums;
+  }
+  
+  .metric-label {
+    @apply text-metric uppercase text-zorro-gray-500 tracking-wider;
+  }
+  
+  .metric-value {
+    @apply text-base font-semibold text-white tabular-nums;
+  }
+  
+  /* Card Styles */
+  .card-base {
+    @apply bg-zorro-black-400 border border-zorro-gray-800 rounded-xl transition-all duration-200;
+  }
+  
+  .card-hover {
+    @apply hover:border-zorro-gray-700 hover:shadow-lg;
+  }
+  
+  /* Button Base Styles */
+  .btn-base {
+    @apply font-semibold rounded-lg transition-all duration-200 transform hover:scale-105 active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply bg-zorro-green hover:bg-zorro-green-600 text-black hover:shadow-glow-green;
+  }
+  
+  .btn-secondary {
+    @apply bg-zorro-black-400 hover:bg-zorro-black-300 border border-zorro-gray-700 text-white;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent hover:bg-white/5 border border-zorro-gray-700 hover:border-zorro-gray-500 text-zorro-gray-200 hover:text-white;
+  }
+  
+  .btn-danger {
+    @apply bg-zorro-red hover:bg-zorro-red-600 text-white hover:shadow-glow-red;
+  }
+  
+  /* Input Styles */
+  .input-base {
+    @apply w-full bg-zorro-black-500 border border-zorro-gray-700 rounded-lg px-4 py-3 text-white placeholder-zorro-gray-600 focus:border-zorro-green focus:ring-1 focus:ring-zorro-green/50 focus:outline-none transition-all duration-200;
+  }
+  
+  /* Legal Disclaimer Styles */
+  .disclaimer-text {
+    @apply text-xs text-zorro-gray-500 italic;
+  }
+  
+  /* Focus Styles for Accessibility */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zorro-green focus-visible:ring-offset-2 focus-visible:ring-offset-zorro-black;
+  }
+}
+
+@layer utilities {
+  /* GPU Acceleration for Animations */
+  .gpu-accelerated {
+    @apply transform-gpu;
+  }
+  
+  /* Reduce Motion for Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  
+  /* Loading Animation */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      theme('colors.zorro-black.400') 25%,
+      theme('colors.zorro-black.300') 50%,
+      theme('colors.zorro-black.400') 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
