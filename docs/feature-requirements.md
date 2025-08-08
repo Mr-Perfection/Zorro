@@ -55,25 +55,41 @@ Zorro Daily delivers AI-powered stock analysis via daily email newsletters, leve
   - Large display of selected ticker (e.g., "Following: NVDA")
   - Current price and daily change
   - Quick stats (volume, market cap, P/E)
-  - One-click "Change Stock" button
+  - Confidence score display
+  
+- **Quick Actions Sidebar**
+  - View All Reports button (routes to /reports)
+  - Change Stock button (routes to /settings)
+  - Settings button (routes to /settings)
 
 #### 2.2 Report Archive
 - **Historical Reports List**
-  - Chronological list of past reports
-  - Date, stock symbol, and recommendation
+  - Chronological list of past reports with pagination (5 items per page)
+  - Date badge with day/date/month display
+  - Stock symbol and recommendation
   - Click to view full report
-  - Download as PDF option
+  - Download as PDF option (future)
   
-- **Performance Metrics**
-  - Track record of AI recommendations
-  - Success rate percentage
-  - Best/worst calls highlight
+- **Filtering Options**
+  - Sentiment filter: All, Buy, Sell, Hold
+  - Date range filter:
+    - All Time
+    - Last 7 Days
+    - Last 30 Days
+    - Last 90 Days
+    - Custom date range picker
+  
+- **Statistics Display**
+  - Total reports count
+  - Buy signals count
+  - Sell signals count
 
 #### 2.3 Settings Panel
 - **Stock Management**
   - Change tracked stock symbol
   - Symbol search with validation
-  - History of tracked stocks
+  - History of tracked stocks with pagination (3 items per page)
+  - Display of stock period tracked
   
 - **Email Settings (MVP Fixed)**
   - **Delivery Time**: 8 AM EST (fixed for MVP)
@@ -86,16 +102,36 @@ Zorro Daily delivers AI-powered stock analysis via daily email newsletters, leve
   - Change password (for email users)
   - Manage notifications
 
-#### 2.4 Support & Community
+#### 2.4 Pro Upgrade (Beta)
+- **Pro Features CTA** ($5.99/month)
+  - Prominent gradient card display on dashboard
+  - Beta label to gauge interest
+  - Features promised:
+    - Link brokerage accounts (Robinhood, E*TRADE, TD Ameritrade)
+    - Track unlimited stock symbols
+    - Portfolio performance analytics
+    - Personalized AI recommendations for holdings
+  - Join Beta Waitlist button (collects interest, no payment)
+  - Visual design with lock icon and sparkles icon
+  - Green gradient background for emphasis
+  
+#### 2.5 Support & Community
 - **Intercom Chat Widget**
   - Available on all dashboard pages
   - Direct support for questions
   - Feature requests and feedback
   
 - **Discord Community Access**
-  - "Join Discord" button prominently displayed
+  - "Join Discord" card with purple gradient design
+  - Prominently displayed on dashboard sidebar
   - Link to Zorro trading community
   - Peer discussions and support
+  - External link indicator
+  
+- **Email Delivery Status**
+  - Display current status (Active/Paused)
+  - Show delivery time (8:00 AM EST)
+  - Quick status indicator with green badge
 
 ---
 
@@ -262,17 +298,20 @@ Example: 100 users want AAPL = 1 report generated, 100 emails sent
 
 ### Nice to Have (Phase 2)
 1. Personalized content based on persona
-3. Multiple complexity levels
-4. Performance tracking dashboard
-5. PDF report downloads
-6. Advanced search and filters
+2. Multiple complexity levels
+3. PDF report downloads
+4. Advanced search and filters
+5. Pro features implementation:
+   - Brokerage account integration
+   - Multiple stock tracking
+   - Portfolio performance dashboard
+   - Personalized recommendations
 
 ### Not Included (Future)
 1. Landing page
 2. Marketing site
-3. Payment processing
-4. Multiple stock tracking
-5. Social features
+3. Payment processing (Beta is free interest collection only)
+4. Social features beyond Discord
 
 ---
 
