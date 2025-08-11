@@ -5,3 +5,7 @@ __pycache__/
 results/
 eval_results/
 .claude/claude_prompts/features
+venv
+.env.local
+.coverage
+zorro_api/infrastructure/terraform/.terraform
