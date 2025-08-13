@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 const inter = Inter({ 
@@ -81,6 +82,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${space.variable} bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
