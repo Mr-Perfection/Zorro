@@ -1,3 +1,86 @@
+## Waitlist Feature Setup
+
+### Database Migration
+
+Before starting the app, you need to run the waitlist migration to create the necessary database table:
+
+1. Go to your [Supabase Dashboard](https://supabase.com/dashboard)
+2. Select your project
+3. Navigate to the SQL Editor
+4. Open and run the migration file: `supabase/migrations/20250113000000_create_waitlist.sql`
+
+This creates a secure `waitlist_submissions` table with Row Level Security enabled.
+
+### Environment Variables for Waitlist
+
+The waitlist feature requires an additional environment variable:
+
+```
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+```
+
+This key is used server-side only for secure database insertions. Never expose it to the client.
+
+### Testing the Waitlist API
+
+You can test the waitlist endpoint with curl:
+
+```bash
+# Test successful submission
+curl -X POST http://localhost:3000/api/waitlist \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "consent": true,
+    "persona": "engineer",
+    "use_case": "Building trading bots",
+    "utm_source": "direct"
+  }'
+
+# Test validation (missing consent)
+curl -X POST http://localhost:3000/api/waitlist \
+  -H "Content-Type: application/json" \
+  -d '{"email": "test@example.com", "consent": false}'
+```
+
+### Vercel Deployment
+
+When deploying to Vercel, add the required environment variables:
+
+1. Go to your Vercel project settings
+2. Navigate to Environment Variables
+3. Add the following:
+   - `SUPABASE_SERVICE_ROLE_KEY` - Your Supabase service role key
+   - `ADMIN_TOKEN` - A secure token for admin dashboard access
+   - `NEXT_PUBLIC_GA_ID` (optional) - Google Analytics ID
+   - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (optional) - Plausible Analytics domain
+4. Redeploy your application
+
+## Admin Dashboard
+
+Access the waitlist admin dashboard at `/admin/waitlist` to:
+- View all waitlist submissions
+- Filter by persona or search by email
+- Export data to CSV
+- View submission statistics
+
+**Security Note**: The admin dashboard requires authentication. In production, implement proper role-based access control.
+
+## Analytics Integration
+
+The waitlist form includes analytics tracking for:
+- Form submissions (successful and failed)
+- Modal open/close events
+- Form validation errors
+- UTM parameter tracking
+
+Supported analytics providers:
+- Google Analytics 4
+- Plausible Analytics
+- PostHog
+
+To enable analytics, add the appropriate tracking scripts to your site and configure the environment variables.
+
 ## Deploy to Vercel
 
 Vercel deployment will guide you through creating a Supabase account and project.
@@ -39,9 +122,12 @@ If you wish to just develop locally and not deploy to Vercel, [follow the steps 
    ```
    NEXT_PUBLIC_SUPABASE_URL=[INSERT SUPABASE PROJECT URL]
    NEXT_PUBLIC_SUPABASE_ANON_KEY=[INSERT SUPABASE PROJECT API ANON KEY]
+   SUPABASE_SERVICE_ROLE_KEY=[INSERT SUPABASE SERVICE ROLE KEY]
    ```
 
    Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` can be found in [your Supabase project's API settings](https://supabase.com/dashboard/project/_?showConnect=true)
+   
+   The `SUPABASE_SERVICE_ROLE_KEY` is also found in the same API settings page under "Service Role Key". **Keep this key secret and never expose it to the client.**
 
 5. You can now run the Next.js local development server:
 

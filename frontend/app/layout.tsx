@@ -2,8 +2,17 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-const space = Space_Grotesk({ subsets: ['latin'], variable: '--font-display' });
+const inter = Inter({ 
+  subsets: ['latin'], 
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const space = Space_Grotesk({ 
+  subsets: ['latin'], 
+  variable: '--font-display',
+  display: 'swap',
+});
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -66,11 +75,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${space.variable}`}>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeInitializer />
       </head>
-      <body className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans">
+      <body className={`${inter.variable} ${space.variable} bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans`}>
         {children}
       </body>
     </html>

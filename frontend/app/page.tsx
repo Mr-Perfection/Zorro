@@ -1,9 +1,26 @@
+'use client'
+
+import { useState } from 'react'
 import Header from '@/components/Header'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import SignupForm from '@/components/SignupForm'
+import WaitlistModal from '@/components/WaitlistModal'
+import { analytics } from '@/lib/analytics'
 
 export default function Page() {
+  const [waitlistOpen, setWaitlistOpen] = useState(false)
+  
+  const handleOpenWaitlist = (trigger: string) => {
+    setWaitlistOpen(true)
+    analytics.trackModalOpen(trigger)
+  }
+  
+  const handleCloseWaitlist = (open: boolean) => {
+    if (!open && waitlistOpen) {
+      analytics.trackModalClose('cancel')
+    }
+    setWaitlistOpen(open)
+  }
   // Define arrays for repeated sections
   const features = [
     { icon: '⚡', title: 'Zero Infrastructure Setup', desc: 'Start building with REST, WebSocket, and Python SDK. No servers to manage.' },
@@ -70,11 +87,11 @@ export default function Page() {
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button 
-                  asChild
                   size="lg"
                   className="bg-[var(--zorro-green)] hover:bg-[var(--zorro-green)]/90 text-black font-semibold rounded-full px-8 py-3"
+                  onClick={() => handleOpenWaitlist('hero')}
                 >
-                  <a href="#signup">Get Early Access</a>
+                  Get Early Access
                 </Button>
                 <Button 
                   asChild
@@ -153,10 +170,10 @@ print(result.summary)`}</code></pre>
           </p>
           <div className="mt-6">
             <Button 
-              asChild
               className="bg-[var(--zorro-green)] hover:opacity-90 text-black font-semibold rounded-xl px-5 py-2.5"
+              onClick={() => handleOpenWaitlist('section')}
             >
-              <a href="#signup">Get Early Access</a>
+              Get Early Access
             </Button>
           </div>
         </div>
@@ -177,10 +194,10 @@ print(result.summary)`}</code></pre>
           </div>
           <div className="mt-8">
             <Button 
-              asChild
               className="bg-[var(--zorro-green)] hover:opacity-90 text-black font-semibold rounded-xl px-5 py-2.5"
+              onClick={() => handleOpenWaitlist('section')}
             >
-              <a href="#signup">Get Early Access</a>
+              Get Early Access
             </Button>
           </div>
         </div>
@@ -201,10 +218,10 @@ print(result.summary)`}</code></pre>
           </div>
           <div className="mt-8">
             <Button 
-              asChild
               className="bg-[var(--zorro-green)] hover:opacity-90 text-black font-semibold rounded-xl px-5 py-2.5"
+              onClick={() => handleOpenWaitlist('section')}
             >
-              <a href="#signup">Get Early Access</a>
+              Get Early Access
             </Button>
           </div>
         </div>
@@ -224,10 +241,10 @@ print(result.summary)`}</code></pre>
           </div>
           <div className="mt-8">
             <Button 
-              asChild
               className="bg-[var(--zorro-green)] hover:opacity-90 text-black font-semibold rounded-xl px-5 py-2.5"
+              onClick={() => handleOpenWaitlist('section')}
             >
-              <a href="#signup">Get Early Access</a>
+              Get Early Access
             </Button>
           </div>
         </div>
@@ -251,27 +268,15 @@ print(result.summary)`}</code></pre>
                 </ul>
                 <div className="mt-6">
                   <Button 
-                    asChild
                     className="w-full bg-[var(--zorro-green)] hover:opacity-90 text-black font-semibold rounded-xl px-5 py-2.5"
+                    onClick={() => handleOpenWaitlist('section')}
                   >
-                    <a href="#signup">Get Early Access</a>
+                    Get Early Access
                   </Button>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Signup / lead capture */}
-      <section className="py-16 bg-zinc-100 dark:bg-zinc-900/50" id="signup">
-        <div className="max-w-xl mx-auto px-4 text-center">
-          <h2 className="font-display text-3xl font-bold text-zinc-900 dark:text-white">Start Building Your AI Trading Agent Today</h2>
-          <p className="mt-3 text-zinc-700 dark:text-zinc-300">
-            Join the waitlist for early access. We&apos;ll notify you when it&apos;s your turn.
-          </p>
-          <SignupForm />
-          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">We respect your privacy. Unsubscribe anytime.</p>
         </div>
       </section>
 
@@ -294,6 +299,9 @@ print(result.summary)`}</code></pre>
           © 2025 Zorro, Inc. All rights reserved.
         </div>
       </footer>
+      
+      {/* Waitlist Modal */}
+      <WaitlistModal open={waitlistOpen} onOpenChange={handleCloseWaitlist} />
     </div>
   )
 }
