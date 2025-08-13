@@ -237,6 +237,3 @@ export async function POST(request: NextRequest): Promise<NextResponse<SuccessRe
     )
   }
 }
-
-// Export runtime config for Edge Runtime (optional, can use Node.js runtime if preferred)
-export const runtime = 'edge'

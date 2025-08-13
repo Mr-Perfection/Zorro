@@ -8,9 +8,16 @@ interface ErrorResponse {
   message: string
 }
 
+interface WaitlistEntry {
+  id: string
+  email: string
+  persona: string
+  created_at: string
+}
+
 interface SuccessResponse {
   ok: true
-  data: any[]
+  data: WaitlistEntry[]
   total: number
 }
 
@@ -100,6 +107,3 @@ export async function GET(request: NextRequest): Promise<NextResponse<SuccessRes
     )
   }
 }
-
-// Export runtime config for Edge Runtime
-export const runtime = 'edge'

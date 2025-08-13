@@ -1,11 +1,6 @@
 // Analytics utility for tracking events
 // Supports multiple analytics providers
 
-interface AnalyticsEvent {
-  name: string
-  properties?: Record<string, any>
-}
-
 class Analytics {
   private initialized = false
 
@@ -17,17 +12,20 @@ class Analytics {
     
     if (typeof window !== 'undefined') {
       // Google Analytics 4
-      if ((window as any).gtag) {
+      const windowWithGtag = window as Window & { gtag?: (...args: unknown[]) => void }
+      if (windowWithGtag.gtag) {
         console.log('Google Analytics initialized')
       }
       
       // Plausible
-      if ((window as any).plausible) {
+      const windowWithPlausible = window as Window & { plausible?: (...args: unknown[]) => void }
+      if (windowWithPlausible.plausible) {
         console.log('Plausible Analytics initialized')
       }
       
       // PostHog
-      if ((window as any).posthog) {
+      const windowWithPosthog = window as Window & { posthog?: { capture: (...args: unknown[]) => void } }
+      if (windowWithPosthog.posthog) {
         console.log('PostHog Analytics initialized')
       }
     }
@@ -35,7 +33,7 @@ class Analytics {
     this.initialized = true
   }
 
-  track(event: string, properties?: Record<string, any>) {
+  track(event: string, properties?: Record<string, unknown>) {
     if (typeof window === 'undefined') return
     
     // Log to console in development
@@ -44,18 +42,21 @@ class Analytics {
     }
     
     // Google Analytics 4
-    if ((window as any).gtag) {
-      (window as any).gtag('event', event, properties)
+    const windowWithGtag = window as Window & { gtag?: (...args: unknown[]) => void }
+    if (windowWithGtag.gtag) {
+      windowWithGtag.gtag('event', event, properties)
     }
     
     // Plausible
-    if ((window as any).plausible) {
-      (window as any).plausible(event, { props: properties })
+    const windowWithPlausible = window as Window & { plausible?: (event: string, options?: { props?: Record<string, unknown> }) => void }
+    if (windowWithPlausible.plausible) {
+      windowWithPlausible.plausible(event, { props: properties })
     }
     
     // PostHog
-    if ((window as any).posthog) {
-      (window as any).posthog.capture(event, properties)
+    const windowWithPosthog = window as Window & { posthog?: { capture: (event: string, properties?: Record<string, unknown>) => void } }
+    if (windowWithPosthog.posthog) {
+      windowWithPosthog.posthog.capture(event, properties)
     }
   }
 
