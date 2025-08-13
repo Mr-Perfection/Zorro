@@ -272,7 +272,7 @@ export default function WaitlistForm({ onSuccess }: WaitlistFormProps = {}) {
         <Textarea
           id="use_case"
           name="use_case"
-          placeholder="e.g., Build momentum trading strategies, automate research workflows..."
+          placeholder="e.g., Build trading / investment strategies, automate research workflows..."
           value={formData.use_case}
           onChange={(e) => setFormData({ ...formData, use_case: e.target.value })}
           disabled={isSubmitting}
