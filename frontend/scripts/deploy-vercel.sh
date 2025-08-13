@@ -13,6 +13,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 echo -e "${GREEN}🚀 Vercel Deployment Script${NC}"
+echo "don't forget to run npm run build first to build the frontend"
 echo "================================"
 
 # Check if Vercel CLI is installed
