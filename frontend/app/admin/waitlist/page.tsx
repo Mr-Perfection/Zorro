@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -42,13 +41,9 @@ export default function WaitlistAdmin() {
     try {
       setLoading(true)
       
-      // Use the secure admin API route
-      const response = await fetch('/api/admin/waitlist', {
-        headers: {
-          // In production, get this token from a secure auth system
-          'Authorization': `Bearer ${process.env.NEXT_PUBLIC_ADMIN_TOKEN || 'your-secure-admin-token'}`
-        }
-      })
+      // Fetch from the secure admin API route
+      // Authentication is handled server-side via cookies
+      const response = await fetch('/api/admin/waitlist')
 
       if (!response.ok) {
         const errorData = await response.json()

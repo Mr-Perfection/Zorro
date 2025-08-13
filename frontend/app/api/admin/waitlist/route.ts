@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { cookies } from 'next/headers'
+import { isUserAdmin } from '@/lib/auth/admin'
 
 interface ErrorResponse {
   ok: false
@@ -14,28 +14,16 @@ interface SuccessResponse {
   total: number
 }
 
-// Simple admin authentication - in production, use proper auth
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'your-secure-admin-token'
-
 export async function GET(request: NextRequest): Promise<NextResponse<SuccessResponse | ErrorResponse>> {
   try {
-    // Check for admin authentication
-    const authHeader = request.headers.get('authorization')
-    const token = authHeader?.replace('Bearer ', '')
+    // Check if user is authenticated and is an admin
+    const isAdmin = await isUserAdmin()
     
-    // For development, also check if user is authenticated via Supabase
-    // In production, implement proper role-based access control
-    if (token !== ADMIN_TOKEN) {
-      // Try to check if user is authenticated via Supabase session
-      const cookieStore = await cookies()
-      const supabaseAuthToken = cookieStore.get('sb-auth-token')
-      
-      if (!supabaseAuthToken) {
-        return NextResponse.json(
-          { ok: false, error: 'UNAUTHORIZED', message: 'Admin access required' } as ErrorResponse,
-          { status: 401 }
-        )
-      }
+    if (!isAdmin) {
+      return NextResponse.json(
+        { ok: false, error: 'UNAUTHORIZED', message: 'Admin access required' } as ErrorResponse,
+        { status: 403 }
+      )
     }
 
     // Initialize Supabase client with service role key
