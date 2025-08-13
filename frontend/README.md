@@ -1,3 +1,21 @@
+## Prerequisites
+
+Before deploying, ensure you have:
+
+1. **Required Tools:**
+   ```bash
+   # Install Supabase CLI
+   brew install supabase/tap/supabase
+   
+   # Install Vercel CLI
+   npm install -g vercel
+   ```
+
+2. **Accounts:**
+   - [Supabase account](https://supabase.com) (free tier available)
+   - [Vercel account](https://vercel.com) (free tier available)
+   - Domain registrar access (for custom domain)
+
 ## Waitlist Feature
 
 ### Local Development Setup
@@ -55,17 +73,72 @@
      }'
    ```
 
-### Production Deployment (Vercel + Supabase Cloud)
+## 🚀 Quick Deploy (One Command)
+
+For the fastest deployment, use our automated script:
+
+```bash
+./scripts/deploy-production.sh
+```
+
+This script will:
+1. Set up your Supabase project and run migrations
+2. Configure environment variables
+3. Deploy to Vercel
+4. Set up production environment variables
+5. Verify the deployment
+
+## Deployment Scripts
+
+We provide automated deployment scripts in the `/scripts` directory:
+
+| Script | Purpose |
+|--------|---------|
+| `deploy-production.sh` | Complete production deployment (recommended) |
+| `setup-env.sh` | Interactive environment variable setup |
+| `deploy-supabase.sh` | Deploy database migrations to Supabase |
+| `deploy-vercel.sh` | Deploy application to Vercel |
+
+### Using the Scripts
+
+1. **First-time setup:**
+   ```bash
+   # Make scripts executable
+   chmod +x scripts/*.sh
+   
+   # Run complete deployment
+   ./scripts/deploy-production.sh
+   ```
+
+2. **Update existing deployment:**
+   ```bash
+   # Just deploy code changes
+   vercel --prod
+   
+   # Update database migrations
+   ./scripts/deploy-supabase.sh [PROJECT-REF]
+   
+   # Update environment variables
+   ./scripts/setup-env.sh
+   ./scripts/deploy-vercel.sh
+   ```
+
+### Manual Production Deployment (Vercel + Supabase Cloud)
 
 1. **Create Supabase Cloud Project**:
    - Go to [Supabase Dashboard](https://supabase.com/dashboard)
    - Create a new project
    - Wait for project to initialize
 
-2. **Run Migration in Production**:
-   - Navigate to SQL Editor in your Supabase project
-   - Open `supabase/migrations/20250113000000_create_waitlist.sql`
-   - Run the migration
+2. **Run Migrations**:
+   ```bash
+   # Using CLI (recommended)
+   supabase link --project-ref [YOUR-PROJECT-REF]
+   supabase db push
+   
+   # Or manually in SQL Editor:
+   # Copy contents of supabase/migrations/20250113000000_create_waitlist.sql
+   ```
 
 3. **Set Up Admin Authentication**:
    - Admin access is granted to users with:
@@ -356,6 +429,59 @@ If you wish to just develop locally and not deploy to Vercel, [follow the steps 
 ## Feedback and issues
 
 Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
+
+## Troubleshooting
+
+### Common Issues
+
+**Waitlist API returns 307 redirect:**
+- The middleware is redirecting unauthenticated requests
+- Solution: Already fixed - `/api/waitlist` is excluded from auth
+
+**Admin access denied:**
+- Visit `/admin/debug` to see your auth details
+- Check that your email is `stephen@zorrohq.com` or in the admin list
+- Verify you're logged in with the correct account
+
+**Supabase connection errors:**
+- Verify all environment variables are set correctly
+- Check that your Supabase project is active (not paused)
+- Ensure the service role key is correct
+
+**Vercel deployment fails:**
+- Check that all environment variables are set
+- Verify Node.js version compatibility (18.x or higher)
+- Check build logs at: https://vercel.com/[account]/[project]/functions
+
+**Migration errors:**
+- Ensure you're linked to the correct project: `supabase projects list`
+- Check migration status: `supabase migration list --linked`
+- Try manual migration in SQL Editor if CLI fails
+
+### Quick Commands Reference
+
+```bash
+# Check deployment status
+vercel ls
+
+# View logs
+vercel logs
+
+# List environment variables
+vercel env ls
+
+# Check Supabase status
+supabase status
+
+# View migration diff
+supabase db diff
+
+# Rollback deployment
+vercel rollback
+
+# Add custom domain
+vercel domains add zorrohq.com
+```
 
 ## More Supabase examples
 
