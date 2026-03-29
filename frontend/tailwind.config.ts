@@ -11,6 +11,11 @@ export default {
   theme: {
     extend: {
       colors: {
+        zorro: {
+          green: '#00C805',
+          dark: '#121212',
+          light: '#F5F5F5'
+        },
         // Zorro Daily Brand Colors (Robinhood-inspired)
         'zorro-green': {
           DEFAULT: '#00C805', // Robinhood Green
@@ -117,7 +122,8 @@ export default {
         },
       },
       fontFamily: {
-        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['var(--font-display)'],
+        sans: ['var(--font-sans)'],
         'mono': ['JetBrains Mono', 'monospace'],
       },
       fontSize: {

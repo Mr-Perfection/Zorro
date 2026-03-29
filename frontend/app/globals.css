@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --zorro-green: #00C805;
+  --zorro-dark: #121212;
+  --zorro-light: #F5F5F5;
+}
+
 @layer base {
   :root {
     /* Zorro Daily Dark Theme (Default) */
@@ -66,8 +72,51 @@
   }
   
   body {
-    @apply bg-zorro-black text-white antialiased;
+    @apply antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: var(--font-inter), Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  }
+  
+  /* Grid background pattern */
+  .bg-grid-white {
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  }
+  
+  /* Font styles */
+  .font-display {
+    font-family: var(--font-space-grotesk), "Space Grotesk", Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  }
+  
+  /* Simple shimmer placeholder */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+    background-size: 200% 100%;
+    animation: shimmer 2.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  /* Gentle node-link workflow animation */
+  .node {
+    animation: pulse 3s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: translateY(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
   }
   
   /* Custom scrollbar for dark theme */

@@ -17,7 +17,8 @@
       "WebFetch(domain:pypi.org)",
       "WebFetch(domain:github.com)",
       "WebFetch(domain:docs.alpaca.markets)",
-      "WebFetch(domain:alpaca.markets)"
+      "WebFetch(domain:alpaca.markets)",
+      "WebFetch(domain:supabase.com)"
     ],
     "deny": []
   }
